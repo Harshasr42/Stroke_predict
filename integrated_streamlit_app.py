@@ -12,6 +12,8 @@ from datetime import datetime
 import io
 import base64
 from pathlib import Path
+import warnings
+warnings.filterwarnings('ignore')
 
 # Page configuration
 st.set_page_config(
