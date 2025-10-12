@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # FastAPI Backend
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=production
+      - MLFLOW_TRACKING_URI=sqlite:///mlflow.db
+    volumes:
+      - ./saved_models:/app/saved_models
+      - ./data:/app/data
+      - ./logs:/app/logs
+    command: ["python", "-m", "uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - stroke-prediction
+
+  # Streamlit Dashboard
+  dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000
+    volumes:
+      - ./src/dashboard:/app/src/dashboard
+      - ./data:/app/data
+    command: ["streamlit", "run", "src/dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    depends_on:
+      - api
+    networks:
+      - stroke-prediction
+
+  # MLflow Tracking Server (optional)
+  mlflow:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - MLFLOW_BACKEND_STORE_URI=sqlite:///mlflow.db
+      - MLFLOW_DEFAULT_ARTIFACT_ROOT=/app/mlflow_artifacts
+    volumes:
+      - ./mlflow_artifacts:/app/mlflow_artifacts
+      - ./mlflow.db:/app/mlflow.db
+    command: ["mlflow", "server", "--backend-store-uri", "sqlite:///mlflow.db", "--default-artifact-root", "/app/mlflow_artifacts", "--host", "0.0.0.0", "--port", "5000"]
+    networks:
+      - stroke-prediction
+
+networks:
+  stroke-prediction:
+    driver: bridge
+
+volumes:
+  models:
+  data:
+  logs:

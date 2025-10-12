@@ -1,0 +1,45 @@
+# Core ML and Data Science
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+imbalanced-learn
+
+# Web Frameworks
+fastapi
+uvicorn[standard]
+streamlit
+pydantic
+
+# Visualization
+plotly
+seaborn
+matplotlib
+
+# Model Explainability
+shap
+
+# Data Processing
+scipy
+openpyxl
+joblib
+
+# Testing
+pytest
+pytest-cov
+requests
+
+# Utilities
+python-dotenv
+loguru
+pyyaml
+tqdm
+
+# API Security
+python-multipart
+slowapi
+
+# Report Generation
+reportlab
+jinja2
