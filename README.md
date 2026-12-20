@@ -1,14 +1,6 @@
-# 🧠 Stroke Prediction System
+# Stroke prediction · ML demo
 
-AI-powered stroke risk assessment using machine learning for healthcare professionals.
-
-## 🎯 Features
-
-- **🤖 Real-time Predictions**: Instant stroke risk assessment
-- **📊 Interactive Dashboard**: Beautiful visualizations and analytics
-- **📁 Batch Processing**: Handle multiple patients simultaneously
-- **💡 Health Recommendations**: Actionable medical advice
-- **🎯 Model Performance**: Built-in analytics and metrics
+An educational Streamlit project for exploring a logistic-regression classifier on a historical dataset. The dashboard supports single-row and CSV examples and shows model metrics. This is not a clinically validated tool. Do not use outputs for care decisions, and use synthetic or de-identified examples rather than uploading identifiable information.
 
 ## 🚀 Quick Start
 
@@ -21,11 +13,9 @@ pip install -r requirements.txt
 streamlit run integrated_streamlit_app.py
 ```
 
-### Deployment
-This app is deployed on Streamlit Community Cloud and accessible at:
-**https://yourusername-stroke-prediction-app.streamlit.app/**
+## 📊 Repository-reported model metrics
 
-## 📊 Model Performance
+These figures are historical project results, not independent or clinical validation.
 
 - **Accuracy**: 80%
 - **ROC-AUC**: 0.90
@@ -37,7 +27,7 @@ This app is deployed on Streamlit Community Cloud and accessible at:
 - **Framework**: Streamlit
 - **ML Model**: Logistic Regression
 - **Features**: Age, Gender, Hypertension, Heart Disease, BMI, Glucose, etc.
-- **Deployment**: Streamlit Community Cloud
+- **Run locally**: Streamlit
 
 ## 📁 Project Structure
 
@@ -54,8 +44,8 @@ This app is deployed on Streamlit Community Cloud and accessible at:
 
 ## 🎯 Usage
 
-1. **Single Prediction**: Enter patient data in the form
-2. **Batch Processing**: Upload CSV files with multiple patients
+1. **Single Prediction**: Try a synthetic example in the form
+2. **Batch Processing**: Upload a CSV of synthetic or de-identified examples
 3. **Analytics**: Explore dataset insights and patterns
 4. **Model Info**: View performance metrics and feature importance
 
@@ -69,7 +59,3 @@ professionals for medical decisions.
 ## 📞 Support
 
 For technical support or questions, please contact the development team.
-
----
-
-**Built with ❤️ for healthcare professionals**
